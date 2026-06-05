@@ -1,0 +1,435 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#ececec;
+    font-family:Arial, Helvetica, sans-serif;
+    padding:40px;
+    color:#222;
+}
+
+/* ===================================== */
+/* MAIN CONTAINER */
+/* ===================================== */
+
+.container{
+
+    max-width:1500px;
+    margin:auto;
+    background:white;
+    padding:50px;
+    border-radius:15px;
+    box-shadow:0px 0px 25px rgba(0,0,0,0.08);
+    border-top:8px solid #b22222;
+}
+
+/* ===================================== */
+/* LOGO HEADER */
+/* ===================================== */
+
+.logo-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    border-bottom:2px solid #ddd;
+    padding-bottom:20px;
+}
+
+.logo-left img{
+
+    width:120px;
+}
+
+.logo-center img{
+
+    width:260px;
+}
+
+.logo-right img{
+
+    width:120px;
+}
+
+/* ===================================== */
+/* TITLE SECTION */
+/* ===================================== */
+
+.title-section{
+
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.main-title{
+
+    font-size:42px;
+    color:#b22222;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
+
+.sub-title{
+
+    font-size:18px;
+    color:#666;
+    letter-spacing:1px;
+}
+
+/* ===================================== */
+/* SECTIONS */
+/* ===================================== */
+
+.section{
+
+    margin-bottom:60px;
+    background:#ffffff;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0px 2px 8px rgba(0,0,0,0.05);
+}
+
+.section-title{
+
+    color:#b22222;
+    font-size:28px;
+    margin-bottom:30px;
+    border-left:7px solid #b22222;
+    padding-left:15px;
+    font-weight:bold;
+    letter-spacing:0.5px;
+}
+
+/* ===================================== */
+/* FORM GRID */
+/* ===================================== */
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+/* ===================================== */
+/* INPUT GROUP */
+/* ===================================== */
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+
+    margin-bottom:10px;
+    font-weight:bold;
+    color:#333;
+    font-size:15px;
+}
+
+.input-group input{
+
+    padding:14px;
+    border:1px solid #d0d0d0;
+    border-radius:8px;
+    font-size:15px;
+    background:#fcfcfc;
+}
+
+/* ===================================== */
+/* TEXTAREA */
+/* ===================================== */
+
+textarea{
+
+    width:100%;
+    padding:15px;
+    border:1px solid #d9d9d9;
+    border-radius:6px;
+    font-size:15px;
+    resize:vertical;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#fcfcfc;
+}
+
+/* ===================================== */
+/* TABLE */
+/* ===================================== */
+
+.cv-table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,0.05);
+}
+
+.cv-table thead{
+
+    background:#b22222;
+    color:white;
+}
+
+.cv-table th{
+
+    padding:16px;
+    text-align:left;
+    font-size:15px;
+    border:1px solid #d9d9d9;
+}
+
+.cv-table td{
+
+    border:1px solid #ddd;
+    padding:12px;
+    vertical-align:top;
+}
+
+.cv-table input,
+.cv-table textarea,
+.cv-table select{
+
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background:transparent;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.cv-table textarea{
+
+    resize:vertical;
+}
+
+.cv-table tr:nth-child(even){
+
+    background:#fafafa;
+}
+
+.cv-table tr:hover{
+
+    background:#f7f7f7;
+}
+
+/* ===================================== */
+/* BUTTONS */
+/* ===================================== */
+
+.add-btn{
+
+    margin-top:20px;
+    background:#006400;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.add-btn:hover{
+
+    background:#004d00;
+}
+
+.remove-btn{
+
+    background:#8b0000;
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.remove-btn:hover{
+
+    background:#5e0000;
+}
+
+/* ===================================== */
+/* GENERATE BUTTON */
+/* ===================================== */
+
+.button-section{
+
+    text-align:center;
+    margin-top:50px;
+}
+
+.generate-btn{
+
+    background:#b22222;
+    color:white;
+    border:none;
+    padding:18px 45px;
+    font-size:20px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+    letter-spacing:1px;
+    box-shadow:0px 4px 10px rgba(178,34,34,0.3);
+}
+
+.generate-btn:hover{
+
+    background:#8b0000;
+    transform:translateY(-2px);
+}
+
+/* ===================================== */
+/* INPUT FOCUS */
+/* ===================================== */
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    border:1px solid #b22222;
+    box-shadow:0px 0px 6px rgba(178,34,34,0.25);
+}
+
+/* ===================================== */
+/* FOOTER */
+/* ===================================== */
+
+.footer-credit{
+
+    text-align:center;
+    margin-top:120px;
+    padding-top:40px;
+    border-top:1px solid #ddd;
+    color:#666;
+    font-size:16px;
+    letter-spacing:0.5px;
+    line-height:28px;
+}
+
+/* ===================================== */
+/* SCROLLBAR */
+/* ===================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#b22222;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+}
+
+/* ===================================== */
+/* RESPONSIVE */
+/* ===================================== */
+
+@media(max-width:1200px){
+
+    .logo-center img{
+
+        width:240px;
+    }
+
+    .logo-left img,
+    .logo-right img{
+
+        width:100px;
+    }
+}
+
+@media(max-width:900px){
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .logo-header{
+
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .main-title{
+
+        font-size:34px;
+    }
+
+    .section-title{
+
+        font-size:24px;
+    }
+
+    .cv-table{
+
+        display:block;
+        overflow-x:auto;
+    }
+}
+
+@media(max-width:600px){
+
+    body{
+
+        padding:15px;
+    }
+
+    .container{
+
+        padding:20px;
+    }
+
+    .logo-center img{
+
+        width:180px;
+    }
+
+    .logo-left img,
+    .logo-right img{
+
+        width:80px;
+    }
+
+    .main-title{
+
+        font-size:26px;
+    }
+
+    .sub-title{
+
+        font-size:15px;
+    }
+
+    .generate-btn{
+
+        width:100%;
+        font-size:18px;
+    }
+
+    .section{
+
+        padding:20px;
+    }
+}

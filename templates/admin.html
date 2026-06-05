@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        HR / Academic Administration Dashboard
+
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/admin.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- ========================================= -->
+    <!-- HEADER SECTION -->
+    <!-- ========================================= -->
+
+    <header class="dashboard-header">
+
+        <div class="logo-row">
+
+            <div class="logo-box">
+
+                <img src="{{ url_for('static',
+                filename='images/left_logo.png') }}">
+
+            </div>
+
+            <div class="logo-box">
+
+                <img src="{{ url_for('static',
+                filename='images/center_logo.png') }}"
+                class="center-main-logo">
+
+            </div>
+
+            <div class="logo-box">
+
+                <img src="{{ url_for('static',
+                filename='images/right_logo.png') }}">
+
+            </div>
+
+        </div>
+
+        <div class="title-row">
+
+            <div class="title-left-space"></div>
+
+            <div class="title-content">
+
+                <h1>
+
+                    HR / Academic Administration Dashboard
+
+                </h1>
+
+                <p>
+
+                    Faculty CV Generation Monitoring &
+                    Analytics System
+
+                </p>
+
+                <div class="system-status">
+
+                    <span class="status-dot"></span>
+
+                    System Active
+
+                </div>
+
+            </div>
+
+            <div class="title-action">
+
+                <button id="darkModeBtn">
+
+                    🌙 Dark Mode
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ========================================= -->
+    <!-- DASHBOARD CARDS -->
+    <!-- ========================================= -->
+
+    <section class="stats-container">
+
+        <div class="stat-card total-card">
+
+            <div class="stat-title">
+
+                Total CV Generated
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ total_cv }}
+
+            </div>
+
+        </div>
+
+        <div class="stat-card today-card">
+
+            <div class="stat-title">
+
+                Today's CV
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ today_count }}
+
+            </div>
+
+        </div>
+
+        <div class="stat-card week-card">
+
+            <div class="stat-title">
+
+                This Week
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ week_count }}
+
+            </div>
+
+        </div>
+
+        <div class="stat-card month-card">
+
+            <div class="stat-title">
+
+                This Month
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ month_count }}
+
+            </div>
+
+        </div>
+
+        <div class="stat-card department-card">
+
+            <div class="stat-title">
+
+                Departments Covered
+
+            </div>
+
+            <div class="stat-value">
+
+                {{ department_count }}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- QUICK ACTION BUTTONS -->
+    <!-- ========================================= -->
+
+    <section class="action-panel">
+
+        <button class="action-btn">
+
+            Generate Report
+
+        </button>
+
+        <button class="action-btn">
+
+            Export CSV
+
+        </button>
+
+        <button class="action-btn">
+
+            Export Excel
+
+        </button>
+
+        <button class="action-btn">
+
+            Print Dashboard
+
+        </button>
+
+        <button class="action-btn">
+
+            Refresh Data
+
+        </button>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- ADVANCED FILTER PANEL -->
+    <!-- ========================================= -->
+
+    <section class="filter-panel">
+
+        <div class="filter-box">
+
+            <label>
+
+                Search Faculty
+
+            </label>
+
+            <input type="text"
+                   placeholder="Faculty Name">
+
+        </div>
+
+        <div class="filter-box">
+
+            <label>
+
+                Department
+
+            </label>
+
+            <select>
+
+                <option>
+
+                    All Departments
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-box">
+
+            <label>
+
+                Designation
+
+            </label>
+
+            <select>
+
+                <option>
+
+                    All Designations
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-box">
+
+            <label>
+
+                Date Range
+
+            </label>
+
+            <select>
+
+                <option>
+
+                    Today
+
+                </option>
+
+                <option>
+
+                    This Week
+
+                </option>
+
+                <option>
+
+                    This Month
+
+                </option>
+
+                <option>
+
+                    This Year
+
+                </option>
+
+                <option>
+
+                    Custom Range
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-box">
+
+            <label>
+
+                Sort Records
+
+            </label>
+
+            <select>
+
+                <option>
+
+                    Newest First
+
+                </option>
+
+                <option>
+
+                    Oldest First
+
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- MAIN DASHBOARD -->
+    <!-- ========================================= -->
+
+    <div class="main-dashboard">
+    
+        <!-- ========================================= -->
+    <!-- LEFT PANEL -->
+    <!-- ========================================= -->
+
+    <div class="left-panel">
+
+        <!-- ===================================== -->
+        <!-- CV RECORDS TABLE -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Faculty CV Records
+
+                </h2>
+
+                <div class="section-badge">
+
+                    Total Records :
+                    {{ total_cv }}
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="records-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Department</th>
+
+                            <th>Date</th>
+
+                            <th>Time</th>
+
+                            <th>PDF File</th>
+
+                            <th>Download</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in records %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ row.id }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row.name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row.department }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row.date }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row.time }}
+
+                            </td>
+
+                            <td class="filename-column">
+
+                                {{ row.filename }}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                href="/download/{{ row.filename }}"
+                                class="download-btn">
+
+                                    Download
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- REPORT CONTROL CENTER -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Report Control Center
+
+                </h2>
+
+            </div>
+
+            <div class="report-button-grid">
+
+                <button class="report-btn">
+
+                    Daily Report
+
+                </button>
+
+                <button class="report-btn">
+
+                    Weekly Report
+
+                </button>
+
+                <button class="report-btn">
+
+                    Monthly Report
+
+                </button>
+
+                <button class="report-btn">
+
+                    Department Wise
+
+                </button>
+
+                <button class="report-btn">
+
+                    Faculty Wise
+
+                </button>
+
+                <button class="report-btn">
+
+                    Custom Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+                <!-- ===================================== -->
+        <!-- ANALYTICS & GRAPH SECTION -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    CV Analytics Dashboard
+
+                </h2>
+
+                <div class="section-badge">
+
+                    Live Analytics
+
+                </div>
+
+            </div>
+
+            <div class="analytics-filter-row">
+
+                <div class="graph-filter">
+
+                    <label>
+
+                        Graph Type
+
+                    </label>
+
+                    <select>
+
+                        <option>
+
+                            Today
+
+                        </option>
+
+                        <option>
+
+                            This Week
+
+                        </option>
+
+                        <option>
+
+                            This Month
+
+                        </option>
+
+                        <option>
+
+                            This Year
+
+                        </option>
+
+                        <option>
+
+                            Custom Range
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="graph-filter">
+
+                    <label>
+
+                        Department
+
+                    </label>
+
+                    <select>
+
+                        <option>
+
+                            All Departments
+
+                        </option>
+
+                        <option>
+
+                            Mathematics
+
+                        </option>
+
+                        <option>
+
+                            Physics
+
+                        </option>
+
+                        <option>
+
+                            Chemistry
+
+                        </option>
+
+                        <option>
+
+                            Computer Science
+
+                        </option>
+
+                        <option>
+
+                            Commerce
+
+                        </option>
+
+                        <option>
+
+                            English
+
+                        </option>
+
+                        <option>
+
+                            Punjabi
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="graph-filter">
+
+                    <label>
+
+                        Compare By
+
+                    </label>
+
+                    <select>
+
+                        <option>
+
+                            Department
+
+                        </option>
+
+                        <option>
+
+                            Faculty
+
+                        </option>
+
+                        <option>
+
+                            Daily Usage
+
+                        </option>
+
+                        <option>
+
+                            Monthly Usage
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- GRAPH AREA -->
+
+            <div class="graph-container">
+
+                <canvas id="cvAnalyticsChart">
+
+                </canvas>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PERFORMANCE SUMMARY -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Performance Summary
+
+                </h2>
+
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <h3>
+
+                        Most Active Department
+
+                    </h3>
+
+                    <h2>
+
+                        Mathematics
+
+                    </h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>
+
+                        Most Active Faculty
+
+                    </h3>
+
+                    <h2>
+
+                        --
+
+                    </h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>
+
+                        Peak Usage Day
+
+                    </h3>
+
+                    <h2>
+
+                        --
+
+                    </h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>
+
+                        Average CV / Day
+
+                    </h3>
+
+                    <h2>
+
+                        --
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- RIGHT SIDEBAR -->
+    <!-- ========================================= -->
+
+    <div class="right-panel">
+
+        <!-- ===================================== -->
+        <!-- TODAY ACTIVITY -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <h2>
+
+                Today's Activity
+
+            </h2>
+
+            <div class="today-count">
+
+                {{ today_count }}
+
+            </div>
+
+            <div class="today-label">
+
+                CV Generated Today
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- RECENT ACTIVITY -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <h2>
+
+                Recent Activity
+
+            </h2>
+
+            <div class="activity-list">
+
+                {% for row in records[:10] %}
+
+                <div class="activity-item">
+
+                    <div class="activity-time">
+
+                        {{ row.time }}
+
+                    </div>
+
+                    <div class="activity-user">
+
+                        {{ row.name }}
+
+                    </div>
+
+                    <div class="activity-department">
+
+                        {{ row.department }}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+                <!-- ===================================== -->
+        <!-- DEPARTMENT SUMMARY -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <h2>
+
+                Department Summary
+
+            </h2>
+
+            <div class="summary-box">
+
+                Mathematics
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="summary-box">
+
+                Physics
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="summary-box">
+
+                Chemistry
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="summary-box">
+
+                Computer Science
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="summary-box">
+
+                Commerce
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="summary-box">
+
+                English
+
+                <span>
+
+                    0
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- TODAY FACULTY LIST -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <h2>
+
+                Today's Faculty List
+
+            </h2>
+
+            <div class="activity-list">
+
+                {% for row in records[:20] %}
+
+                <div class="activity-item">
+
+                    <div class="activity-user">
+
+                        {{ row.name }}
+
+                    </div>
+
+                    <div class="activity-department">
+
+                        {{ row.department }}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- DASHBOARD INFO -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-card">
+
+            <h2>
+
+                Dashboard Information
+
+            </h2>
+
+            <div class="info-item">
+
+                Total CV
+
+                <strong>
+
+                    {{ total_cv }}
+
+                </strong>
+
+            </div>
+
+            <div class="info-item">
+
+                Today
+
+                <strong>
+
+                    {{ today_count }}
+
+                </strong>
+
+            </div>
+
+            <div class="info-item">
+
+                Week
+
+                <strong>
+
+                    {{ week_count }}
+
+                </strong>
+
+            </div>
+
+            <div class="info-item">
+
+                Month
+
+                <strong>
+
+                    {{ month_count }}
+
+                </strong>
+
+            </div>
+
+            <div class="info-item">
+
+                Departments
+
+                <strong>
+
+                    {{ department_count }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<footer class="dashboard-footer">
+
+    <div>
+
+        © 2026 BFGI Faculty CV Management System
+
+    </div>
+
+    <div>
+
+        HR / Academic Administration Dashboard
+
+    </div>
+
+    <div>
+
+        Designed & Developed By
+        <strong>
+
+            Ankush Kumar (AK Innovations)
+
+        </strong>
+
+    </div>
+
+</footer>
+
+</div>
+
+<!-- ========================================= -->
+<!-- CHART JS DEMO -->
+<!-- ========================================= -->
+
+<script>
+
+const ctx =
+document.getElementById(
+'cvAnalyticsChart'
+);
+
+if(ctx){
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: [
+
+'Mathematics',
+'Physics',
+'Chemistry',
+'Computer Science',
+'Commerce',
+'English'
+
+],
+
+datasets: [
+
+{
+
+label:
+
+'CV Generated',
+
+data: [
+
+12,
+9,
+5,
+18,
+7,
+6
+
+]
+
+}
+
+]
+
+},
+
+options: {
+
+responsive: true,
+
+maintainAspectRatio: false
+
+}
+
+});
+
+}
+
+</script>
+
+<script src="{{ url_for('static',
+filename='js/admin.js') }}">
+
+</script>
+
+</body>
+
+</html>

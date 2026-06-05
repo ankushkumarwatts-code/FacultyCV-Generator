@@ -1,0 +1,381 @@
+/* =========================
+GLOBAL
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+color:#222;
+}
+
+.dashboard-wrapper{
+min-height:100vh;
+}
+
+/* =========================
+HEADER
+========================= */
+
+.dashboard-header{
+background:#fff;
+padding:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+padding:0 40px;
+margin-bottom:15px;
+}
+
+.logo-box img{
+height:80px;
+width:auto;
+max-width:250px;
+object-fit:contain;
+}
+
+.center-main-logo{
+height:90px !important;
+max-width:350px !important;
+}
+
+.title-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:25px;
+}
+
+.title-content{
+text-align:center;
+}
+
+.title-content h1{
+color:#8b0000;
+font-size:42px;
+margin-bottom:8px;
+}
+
+.title-content p{
+color:#666;
+font-size:18px;
+}
+
+.status-dot{
+width:12px;
+height:12px;
+background:green;
+border-radius:50%;
+display:inline-block;
+margin-right:6px;
+}
+
+.system-status{
+margin-top:10px;
+}
+
+#darkModeBtn{
+background:#8b0000;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* =========================
+STATS
+========================= */
+
+.stats-container{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+padding:20px;
+}
+
+.stat-card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.stat-title{
+color:#666;
+margin-bottom:10px;
+}
+
+.stat-value{
+font-size:32px;
+font-weight:bold;
+color:#8b0000;
+}
+
+/* =========================
+BUTTON PANEL
+========================= */
+
+.action-panel{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+padding:0 20px 20px;
+}
+
+.action-btn{
+background:#8b0000;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* =========================
+FILTER PANEL
+========================= */
+
+.filter-panel{
+background:white;
+margin:0 20px 20px;
+padding:20px;
+border-radius:12px;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.filter-box label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+.filter-box input,
+.filter-box select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+/* =========================
+MAIN DASHBOARD
+========================= */
+
+.main-dashboard{
+display:grid;
+grid-template-columns:3fr 1fr;
+gap:20px;
+padding:0 20px 20px;
+}
+
+.dashboard-card{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+/* =========================
+SECTION HEADER
+========================= */
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.section-badge{
+background:#8b0000;
+color:white;
+padding:8px 12px;
+border-radius:8px;
+}
+
+/* =========================
+TABLE
+========================= */
+
+.table-container{
+overflow-x:auto;
+}
+
+.records-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.records-table th{
+background:#8b0000;
+color:white;
+padding:12px;
+}
+
+.records-table td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.download-btn{
+background:#198754;
+color:white;
+padding:8px 12px;
+border-radius:6px;
+text-decoration:none;
+}
+
+/* =========================
+REPORTS
+========================= */
+
+.report-button-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.report-btn{
+background:#0d6efd;
+color:white;
+border:none;
+padding:15px;
+border-radius:8px;
+}
+
+/* =========================
+ANALYTICS
+========================= */
+
+.analytics-filter-row{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:20px;
+}
+
+.graph-filter label{
+display:block;
+margin-bottom:8px;
+}
+
+.graph-filter select{
+width:100%;
+padding:10px;
+border-radius:8px;
+}
+
+.graph-container{
+height:450px;
+position:relative;
+}
+
+/* =========================
+SUMMARY
+========================= */
+
+.summary-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.summary-card{
+background:#f8f8f8;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+
+.summary-card h2{
+color:#8b0000;
+}
+
+/* =========================
+RIGHT PANEL
+========================= */
+
+.today-count{
+font-size:48px;
+text-align:center;
+color:#8b0000;
+font-weight:bold;
+}
+
+.today-label{
+text-align:center;
+}
+
+.activity-item{
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+.summary-box{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+}
+
+.info-item{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+.dashboard-footer{
+background:#8b0000;
+color:white;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+}
+
+/* =========================
+DARK MODE
+========================= */
+
+body.dark-mode{
+background:#121212;
+color:white;
+}
+
+body.dark-mode .dashboard-card,
+body.dark-mode .filter-panel,
+body.dark-mode .stat-card,
+body.dark-mode .dashboard-header{
+background:#1f1f1f;
+color:white;
+}
+/* =========================
+HEADER DIVIDER
+========================= */
+
+.header-divider{
+width:100%;
+height:4px;
+background:#8B0000;
+margin-top:15px;
+margin-bottom:20px;
+border-radius:10px;
+}

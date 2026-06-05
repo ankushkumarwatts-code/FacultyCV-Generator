@@ -1,0 +1,374 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=0.6in,bottom=0.7in,left=0.7in,right=0.7in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+% \usepackage[hidelinks]{hyperref}
+% \usepackage{enumitem}
+\usepackage{tabularx}
+
+\definecolor{bfgiRed}{RGB}{180,40,40}
+\definecolor{lightgray}{RGB}{245,245,245}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyfoot[L]{BFGI}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{FULLNAME}
+
+\renewcommand{\headrulewidth}{0pt}
+
+\titleformat{\section}
+{\Large\bfseries\color{bfgiRed}}
+{}
+{0em}
+{}
+
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% =====================================================
+% HEADER
+% =====================================================
+
+\begin{center}
+
+\begin{tabularx}{\linewidth}{X c X}
+
+\includegraphics[height=1.8cm]{static/images/left_logo.png}
+
+&
+
+\includegraphics[height=2.2cm]{static/images/center_logo.png}
+
+&
+
+\hfill
+\includegraphics[height=1.8cm]{static/images/right_logo.png}
+
+\end{tabularx}
+
+\end{center}
+
+\vspace{0.2cm}
+
+\hrule
+
+\vspace{0.7cm}
+
+% =====================================================
+% NAME BLOCK
+% =====================================================
+
+\begin{center}
+
+{\Huge \textcolor{bfgiRed}{\textbf{FULLNAME}}}
+
+\vspace{0.25cm}
+
+{\Large \textbf{DESIGNATION}}
+
+\vspace{0.15cm}
+
+Department of DEPARTMENT | BFGI
+
+\vspace{0.25cm}
+
+EMAIL \quad | \quad PHONE \quad | \quad ADDRESS
+
+\vspace{0.15cm}
+
+SCHOLAR \quad | \quad SCOPUS \quad | \quad ORCID \quad | \quad LINKEDIN
+
+\end{center}
+
+\vspace{0.5cm}
+
+% =====================================================
+% SUMMARY
+% =====================================================
+
+\section*{Professional Summary}
+
+\colorbox{lightgray}{
+\parbox{\dimexpr\linewidth-2\fboxsep}{
+\vspace{0.2cm}
+
+SUMMARY
+
+\vspace{0.2cm}
+}
+}
+
+% =====================================================
+% CORE STRENGTHS
+% =====================================================
+
+CORE_STRENGTH_SECTION
+
+\begin{multicols}{3}
+
+\begin{itemize}
+
+CORE_STRENGTH_ROWS
+
+\end{itemize}
+
+\end{multicols}
+
+% =====================================================
+% QUALIFICATIONS
+% =====================================================
+
+QUALIFICATION_SECTION
+
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable}{|p{2.5cm}|p{4cm}|p{4.5cm}|p{1.5cm}|p{2cm}|}
+
+\hline
+
+\textbf{Degree} &
+\textbf{Specialization} &
+\textbf{University / Institute} &
+\textbf{Year} &
+\textbf{Result}
+
+\\
+
+\hline
+
+QUALIFICATION_ROWS
+
+\end{longtable}
+
+% =====================================================
+% EXPERIENCE
+% =====================================================
+
+EXPERIENCE_SECTION
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{2.5cm}|p{5cm}|}
+
+\hline
+
+\textbf{Designation} &
+\textbf{Institute} &
+\textbf{Duration} &
+\textbf{Responsibilities}
+
+\\
+
+\hline
+
+EXPERIENCE_ROWS
+
+\end{longtable}
+
+% =====================================================
+% SUBJECTS
+% =====================================================
+
+SUBJECT_SECTION
+
+\begin{itemize}
+
+SUBJECT_ROWS
+
+\end{itemize}
+
+% =====================================================
+% RESEARCH PROFILE
+% =====================================================
+
+\section*{Research Profile}
+
+\begin{tabular}{p{4cm} p{10cm}}
+
+\textbf{Research Area} &
+RESEARCHAREA
+\\
+
+\textbf{Ph.D. Thesis Title} &
+THESISTITLE
+\\
+
+\textbf{Research Metrics} &
+RESEARCHMETRICS
+\\
+
+\textbf{Current Research Interests} &
+CURRENTINTERESTS
+\\
+
+\end{tabular}
+
+% =====================================================
+% JOURNAL PUBLICATIONS
+% =====================================================
+
+JOURNAL_SECTION
+
+\begin{enumerate}
+
+JOURNAL_ROWS
+
+\end{enumerate}
+
+% =====================================================
+% CONFERENCE PUBLICATIONS
+% =====================================================
+
+CONFERENCE_SECTION
+
+\begin{enumerate}
+
+CONFERENCE_ROWS
+
+\end{enumerate}
+
+% =====================================================
+% BOOKS / PATENTS / PROJECTS
+% =====================================================
+
+BOOK_SECTION
+
+\begin{longtable}{|p{3cm}|p{8cm}|p{3cm}|}
+
+\hline
+
+\textbf{Category} &
+\textbf{Details} &
+\textbf{Year / Status}
+
+\\
+
+\hline
+
+BOOK_ROWS
+
+\end{longtable}
+
+% =====================================================
+% ADMINISTRATION
+% =====================================================
+
+ADMIN_SECTION
+
+ADMINCONTENT
+
+% =====================================================
+% GUIDANCE
+% =====================================================
+
+GUIDANCE_SECTION
+
+GUIDANCECONTENT
+
+% =====================================================
+% PROFESSIONAL DEVELOPMENT
+% =====================================================
+
+FDP_SECTION
+
+FDPCONTENT
+
+% =====================================================
+% AWARDS
+% =====================================================
+
+AWARD_SECTION
+
+AWARDCONTENT
+
+% =====================================================
+% TECHNICAL SKILLS
+% =====================================================
+
+\section*{Technical and Digital Skills}
+
+\begin{tabular}{p{4cm} p{10cm}}
+
+\textbf{Teaching Tools} &
+TEACHINGTOOLS
+\\
+
+\textbf{Research Tools} &
+RESEARCHTOOLS
+\\
+
+\textbf{Domain Tools} &
+DOMAINTOOLS
+\\
+
+\textbf{Documentation Tools} &
+DOCUMENTTOOLS
+\\
+
+\end{tabular}
+
+% =====================================================
+% MEMBERSHIP
+% =====================================================
+
+MEMBERSHIP_SECTION
+
+MEMBERSHIPCONTENT
+
+% =====================================================
+% PERSONAL DETAILS
+% =====================================================
+
+\section*{Personal Details}
+
+\begin{tabular}{p{4cm} p{10cm}}
+
+\textbf{Date of Birth} &
+DOB
+\\
+
+\textbf{Nationality} &
+NATIONALITY
+\\
+
+\textbf{Languages Known} &
+LANGUAGES
+\\
+
+\textbf{Address} &
+ADDRESS
+\\
+
+\end{tabular}
+
+% =====================================================
+% DECLARATION
+% =====================================================
+
+\section*{Declaration}
+
+I hereby declare that the information provided above is true and correct to the best of my knowledge and belief.
+
+\vspace{1cm}
+
+\begin{flushright}
+
+SIGNATUREIMAGE
+
+\vspace{0.2cm}
+
+\textbf{FULLNAME}
+
+\end{flushright}
+
+\end{document}

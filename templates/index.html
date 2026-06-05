@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BFGI Faculty Information</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div class="logo-header">
+
+        <div class="logo-left">
+
+            <img src="{{ url_for('static',
+                 filename='images/left_logo.png') }}">
+
+        </div>
+
+        <div class="logo-center">
+
+            <img src="{{ url_for('static',
+                 filename='images/center_logo.png') }}">
+
+        </div>
+
+        <div class="logo-right">
+
+            <img src="{{ url_for('static',
+                 filename='images/right_logo.png') }}">
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TITLE -->
+    <!-- ===================================== -->
+
+    <div class="title-section">
+
+        <h1 class="main-title">
+            BFGI Faculty Information
+        </h1>
+
+        <p class="sub-title">
+            Professional Academic Profile Management System
+        </p>
+
+    </div>
+
+    <form action="/generate"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <!-- ===================================== -->
+        <!-- PERSONAL INFORMATION -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Personal Information
+            </h2>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text"
+                        name="full_name"
+                        placeholder="Enter full name">
+                </div>
+
+                <div class="input-group">
+                    <label>Designation</label>
+                    <input type="text"
+                           name="designation"
+                           placeholder="Assistant Professor">
+                </div>
+
+                <div class="input-group">
+                    <label>Department</label>
+                    <input type="text"
+                           name="department"
+                           placeholder="Computer Science">
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="example@bfgi.edu.in">
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="text"
+                           name="phone"
+                           placeholder="+91 XXXXXXXXXX">
+                </div>
+
+                <div class="input-group">
+                    <label>Complete Address</label>
+                    <input type="text"
+                           name="address"
+                           placeholder="Bathinda, Punjab">
+                </div>
+
+                <div class="input-group">
+                    <label>Google Scholar Profile</label>
+                    <input type="text"
+                           name="scholar"
+                           placeholder="Google Scholar Link">
+                </div>
+
+                <div class="input-group">
+                    <label>Scopus ID</label>
+                    <input type="text"
+                           name="scopus"
+                           placeholder="Scopus Author ID">
+                </div>
+
+                <div class="input-group">
+                    <label>ORCID ID</label>
+                    <input type="text"
+                           name="orcid"
+                           placeholder="ORCID ID">
+                </div>
+
+                <div class="input-group">
+                    <label>LinkedIn Profile</label>
+                    <input type="text"
+                           name="linkedin"
+                           placeholder="LinkedIn Profile URL">
+                </div>
+                
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PROFESSIONAL SUMMARY -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Professional Summary
+            </h2>
+
+            <textarea rows="8"
+                      name="summary"
+                      placeholder="Write professional academic summary here..."></textarea>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- CORE ACADEMIC STRENGTHS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Core Academic Strengths
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Academic Strength</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="strength-body">
+
+                    <tr>
+
+                        <td>
+                            <input type="text"
+                                    name="strength[]"
+                                    placeholder="Teaching and Pedagogy">
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addStrengthRow()">
+
+                + Add Academic Strength
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- ACADEMIC QUALIFICATIONS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Academic Qualifications
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Degree</th>
+                        <th>Specialization</th>
+                        <th>University / Institute</th>
+                        <th>Board / University</th>
+                        <th>Year</th>
+                        <th>Result / CGPA</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="qualification-body">
+
+                    <tr>
+
+                        <td>
+                            <input type="text"
+                                   name="degree[]"
+                                   placeholder="Ph.D.">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="specialization[]"
+                                   placeholder="Machine Learning">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="institute[]"
+                                   placeholder="University Name">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   placeholder="UGC">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="year[]"
+                                   placeholder="2025">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="result[]"
+                                   placeholder="Awarded">
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addQualificationRow()">
+
+                + Add Qualification
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- TEACHING EXPERIENCE -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Teaching Experience
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Designation</th>
+                        <th>Institute</th>
+                        <th>Duration</th>
+                        <th>Subjects / Responsibilities</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="experience-body">
+
+                    <tr>
+
+                        <td>
+                            <input type="text"
+                                   name="exp_designation[]"
+                                   placeholder="Assistant Professor">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="exp_institute[]"
+                                   placeholder="BFGI">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="exp_duration[]"
+                                   placeholder="2022 - Present">
+                        </td>
+
+                        <td>
+                            <textarea rows="4"
+                                      name="exp_work[]"
+                                      placeholder="Teaching responsibilities..."></textarea>
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addExperienceRow()">
+
+                + Add Experience
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PREVIOUS POSITION -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Previous Academic Positions
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Designation</th>
+                        <th>Institute</th>
+                        <th>Duration</th>
+                        <th>Responsibilities</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="previous-body">
+
+                    <tr>
+
+                        <td><input type="text" name="prev_designation[]"></td>
+
+                        <td><input type="text" name="prev_institute[]"></td>
+
+                        <td><input type="text" name="prev_duration[]"></td>
+
+                    <td>
+                        <textarea rows="4"
+                            name="prev_work[]"></textarea>
+                    </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addPreviousRow()">
+
+                + Add Position
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- SUBJECTS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Subjects Taught
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Subject Name</th>
+                        <th>Semester / Level</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="subject-body">
+
+                    <tr>
+
+                        <td>
+                            <input type="text"
+                                   name="subject[]"
+                                   placeholder="Artificial Intelligence">
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                   name="semester[]"
+                                   placeholder="B.Tech 6th Sem">
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addSubjectRow()">
+
+                + Add Subject
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- RESEARCH PROFILE -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Research Profile
+            </h2>
+
+            <table class="cv-table">
+
+                <tbody>
+
+                    <tr>
+
+                        <th width="280">
+                            Research Area
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="research_tools"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Ph.D. Thesis Title
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="thesis_title"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Research Metrics
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="research_metrics"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Current Research Interests
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="current_interests"></textarea>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- JOURNAL PUBLICATIONS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Journal Publications
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Paper Title</th>
+                        <th>Journal Name</th>
+                        <th>Publisher</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Indexed In</th>
+                        <th>DOI</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="journal-body">
+
+                    <tr>
+
+
+                        <td>
+
+                            <input type="text"
+                                name="journal_title[]"
+                                placeholder="Deep Learning Based Prediction Model">
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="journal_name[]"
+                                placeholder="IEEE Access">
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="journal_publisher[]"
+                                placeholder="IEEE">
+
+                        </td>
+
+                        <td>
+
+                           <input type="text"
+                               name="journal_year[]"
+                               placeholder="2025">
+
+                        </td>
+
+                        <td>
+
+                            <select>
+
+                                <option>Published</option>
+                                <option>Accepted</option>
+                                <option>Under Review</option>
+
+                            </select>
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="journal_index[]">
+
+                        </td>
+                        <td>
+
+                            <input type="text"
+                                name="journal_doi[]">
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addJournalRow()">
+
+                + Add Journal Publication
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- CONFERENCE PUBLICATIONS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Conference Publications
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Paper Title</th>
+                        <th>Conference Name</th>
+                        <th>Location</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>ISBN / DOI</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="conference-body">
+
+                    <tr>
+
+                        <td>
+
+                            <input type="text"
+                                name="conference_title[]"
+                                placeholder="AI Based Smart System">
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="conference_name[]"
+                                placeholder="IEEE International Conference">
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="conference_location[]"
+                                placeholder="New Delhi, India">
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="conference_year[]"
+                                placeholder="2025">
+
+                        </td>
+                        <td>
+
+                            <select>
+
+                                <option>Presented</option>
+                                <option>Accepted</option>
+
+                            </select>
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="conference_doi[]">
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addConferenceRow()">
+
+                + Add Conference Paper
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- BOOKS / PATENTS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Books, Patents and Research Projects
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Category</th>
+                        <th>Title / Details</th>
+                        <th>Funding / Publisher</th>
+                        <th>Year / Status</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="project-body">
+
+                    <tr>
+
+                        <td>
+
+                            <input type="text"
+                                name="book_category[]">
+
+                        </td>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="book_details[]"></textarea>
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="book_publisher[]">
+
+                        </td>
+
+                        <td>
+
+                            <input type="text"
+                                name="book_year[]">
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addProjectRow()">
+
+                + Add Entry
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- ADMINISTRATION -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Academic Administration and Institutional Contributions
+            </h2>
+
+            <textarea rows="8"
+                      name="guidance_content"
+                      placeholder="Student mentoring, projects supervised, dissertation guidance, placement mentoring etc..."></textarea>
+        </div>
+
+        <!-- ===================================== -->
+        <!-- STUDENT GUIDANCE -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Student Guidance and Mentoring
+            </h2>
+
+            <textarea rows="8"
+                       name="guidance_content"
+                       placeholder="Student mentoring, projects supervised, dissertation guidance, placement mentoring etc..."></textarea>
+        </div>
+
+        <!-- ===================================== -->
+        <!-- PROFESSIONAL DEVELOPMENT -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Professional Development
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Professional Development Activity</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="fdp-body">
+
+                    <tr>
+
+                        <td>
+
+                            <textarea rows="4"
+                                    name="fdp_content[]"
+                                    placeholder="FDPs, Workshops, STTPs, MOOCs, Certifications, Refresher Courses etc..."></textarea>
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addFdpRow()">
+
+                + Add Professional Development
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- AWARDS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Awards and Recognition
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Award / Recognition</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="award-body">
+
+                    <tr>
+
+                        <td>
+
+                            <textarea rows="4"
+                                    name="award_content[]"
+                                    placeholder="Awards, recognitions, achievements, honors etc..."></textarea>
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addAwardRow()">
+
+                + Add Award
+
+            </button>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- TECHNICAL SKILLS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Technical and Digital Skills
+            </h2>
+
+            <table class="cv-table">
+
+                <tbody>
+
+                    <tr>
+
+                        <th width="280">
+                            Teaching Tools
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="teaching_tools"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Research Tools
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="research_area"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Domain Tools
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="domain_tools"></textarea>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Documentation Tools
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="document_tools"></textarea>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- MEMBERSHIPS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Professional Memberships
+            </h2>
+
+            <table class="cv-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Membership Details</th>
+                        <th width="140">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="membership-body">
+
+                    <tr>
+
+                        <td>
+
+                            <textarea rows="4"
+                                    name="membership_content[]"
+                                    placeholder="IEEE, ACM, ISTE, CSI etc..."></textarea>
+
+                        </td>
+
+                        <td>
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    onclick="removeRow(this)">
+
+                                Remove
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+    <button type="button"
+            class="add-btn"
+            onclick="addMembershipRow()">
+
+        + Add Membership
+
+    </button>
+
+</div>
+
+        <!-- ===================================== -->
+        <!-- PERSONAL DETAILS -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Personal Details
+            </h2>
+
+            <table class="cv-table">
+
+                <tbody>
+
+                    <tr>
+
+                        <th width="280">
+                            Date of Birth
+                        </th>
+
+                        <td>
+                            <input type="text"
+                                    name="dob">
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Nationality
+                        </th>
+
+                        <td>
+                            <input type="text"
+                                    name="nationality">
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Languages Known
+                        </th>
+
+                        <td>
+                            <input type="text"
+                                    name="languages">
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>
+                            Complete Address
+                        </th>
+
+                        <td>
+                            <textarea rows="3"
+                                    name="address"></textarea>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- DECLARATION -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Declaration
+            </h2>
+
+            <textarea rows="6"
+            name="declaration"
+            placeholder="I hereby declare that the information provided above is true and correct to the best of my knowledge and belief."></textarea>
+        </div>
+
+        <!-- ===================================== -->
+        <!-- BUTTON -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2 class="section-title">
+                Upload Signature
+            </h2>
+
+            <input type="file"
+                    name="signature"
+                    accept="image/*">
+
+        </div>
+        <div class="button-section">
+
+            <button class="generate-btn"
+                    type="submit">
+
+                Generate CV
+
+            </button>
+
+            <button class="generate-btn"
+                    type="reset">
+
+                Clear Full Form
+
+            </button>
+        </div>
+
+    </form>
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <div class="footer-credit">
+
+        Designed and Developed by
+        <strong>
+            Ankush Kumar (AK Innovations)
+        </strong>
+
+    </div>
+
+</div>
+
+<script>
+
+function removeRow(button){
+
+    button.parentElement
+          .parentElement
+          .remove();
+}
+
+function addStrengthRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                    name="strength[]">
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("strength-body")
+    .innerHTML += row;
+}
+
+function addQualificationRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                   name="degree[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="specialization[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="institute[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="board[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="year[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="result[]">
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("qualification-body")
+    .innerHTML += row;
+}
+function addExperienceRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                   name="exp_designation[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="exp_institute[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="exp_duration[]">
+        </td>
+
+        <td>
+
+            <textarea rows="4"
+                      name="exp_work[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("experience-body")
+    .innerHTML += row;
+}
+function addPreviousRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                   name="prev_designation[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="prev_institute[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="prev_duration[]">
+        </td>
+
+        <td>
+
+            <textarea rows="4"
+                      name="prev_work[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("previous-body")
+    .innerHTML += row;
+}
+function addSubjectRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+
+            <input type="text"
+                   name="subject[]">
+
+        </td>
+
+        <td>
+
+            <input type="text"
+                   name="semester[]">
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("subject-body")
+    .innerHTML += row;
+}
+function addJournalRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                   name="journal_title[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="journal_name[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="journal_publisher[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="journal_year[]">
+        </td>
+
+        <td>
+
+            <select name="journal_status[]">
+
+                <option>Published</option>
+                <option>Accepted</option>
+                <option>Under Review</option>
+
+            </select>
+
+        </td>
+
+        <td>
+            <input type="text"
+                   name="journal_index[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="journal_doi[]">
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("journal-body")
+    .innerHTML += row;
+}
+function addConferenceRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+            <input type="text"
+                   name="conference_title[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="conference_name[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="conference_location[]">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="conference_year[]">
+        </td>
+
+        <td>
+
+            <select name="conference_status[]">
+
+                <option>Presented</option>
+                <option>Accepted</option>
+
+            </select>
+
+        </td>
+
+        <td>
+            <input type="text"
+                   name="conference_doi[]">
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("conference-body")
+    .innerHTML += row;
+}
+function addProjectRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+
+            <input type="text"
+                   name="book_category[]">
+
+        </td>
+
+        <td>
+
+            <textarea rows="3"
+                      name="book_details[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <input type="text"
+                   name="book_publisher[]">
+
+        </td>
+
+        <td>
+
+            <input type="text"
+                   name="book_year[]">
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("project-body")
+    .innerHTML += row;
+}
+function addFdpRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+
+            <textarea rows="4"
+                      name="fdp_content[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("fdp-body")
+    .innerHTML += row;
+}
+
+function addAwardRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+
+            <textarea rows="4"
+                      name="award_content[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("award-body")
+    .innerHTML += row;
+}
+
+function addMembershipRow(){
+
+    let row = `
+    <tr>
+
+        <td>
+
+            <textarea rows="4"
+                      name="membership_content[]"></textarea>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    </tr>
+    `;
+
+    document
+    .getElementById("membership-body")
+    .innerHTML += row;
+}
+</script>
+
+</body>
+</html>
