@@ -1105,11 +1105,18 @@ QUALIFICATION_ROWS
     # COMPILE LATEX
     # =====================================================
 
-    return """
-    <h1>Application Working Successfully</h1>
-    <p>Form submitted successfully.</p>
-    <p>Render deployment successful.</p>
-    """
+    result = subprocess.run(
+
+        [
+            pdflatex_path,
+            "-interaction=nonstopmode",
+            "-output-directory=generated",
+            tex_path
+        ],
+
+        capture_output=True,
+        text=True
+    )
 
     pdf_path = os.path.join(
         "generated",

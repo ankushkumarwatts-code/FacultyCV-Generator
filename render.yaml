@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: facultycv-generator
+    env: docker
+    plan: free
