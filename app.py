@@ -1089,9 +1089,17 @@ QUALIFICATION_ROWS
     # PDFLATEX PATH
     # =====================================================
 
-    pdflatex_path = (
-        r"C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe"
-    )
+    import platform
+
+    if platform.system() == "Windows":
+
+        pdflatex_path = (
+            r"C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe"
+        )
+
+    else:
+
+        pdflatex_path = "pdflatex"
 
     # =====================================================
     # COMPILE LATEX
@@ -1116,7 +1124,8 @@ QUALIFICATION_ROWS
     )
 
     
-       
+    print(result.stdout)
+    print(result.stderr)   
     if not os.path.exists(pdf_path):
 
         return f"""
